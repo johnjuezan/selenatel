@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b27">
+  <meta name="description" content="A comfortable, amenity-filled stay with flexible booking options and three room rate tiers.">
+  <title>Selenatel | Relax, Play & Unwind</title>
+  <style>
+    :root {
+      --ink: #172b27;
+      --muted: #66736d;
+      --cream: #f7f5ef;
+      --paper: #fffefa;
+      --green: #315b4d;
+      --green-dark: #234438;
+      --gold: #c59b5b;
+      --line: #e8e4d9;
+      --shadow: 0 18px 55px rgba(23,43,39,.09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(1160px, calc(100% - 42px)); margin: 0 auto; }
+    .topbar {
+      position: absolute; inset: 0 0 auto; z-index: 5; color: white;
+      padding: 22px 0;
+    }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { font-family: Georgia, serif; font-size: 1.55rem; letter-spacing: .04em; font-weight: 700; }
+    .brand span { color: #e4c58f; }
+    .nav-links { display:flex; gap:28px; align-items:center; font-size:.9rem; }
+    .nav-links a { opacity:.9; }
+    .nav-links a:hover { opacity:1; color:#e4c58f; }
+    .nav-cta, .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      border:0; border-radius:999px; padding:12px 21px; font-weight:700; cursor:pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .nav-cta { background:#fffefa; color:var(--ink); }
+    .btn:hover, .nav-cta:hover { transform:translateY(-2px); }
+    .hero {
+      min-height: 690px; display:flex; align-items:center; position:relative; overflow:hidden;
+      color:white; background:
+        linear-gradient(90deg, rgba(13,31,27,.83) 0%, rgba(13,31,27,.58) 48%, rgba(13,31,27,.18) 100%),
+        linear-gradient(0deg, rgba(13,31,27,.25), rgba(13,31,27,.1)),
+        url("https://res.cloudinary.com/hidvwdxl/image/upload/v1798639212/selenatel-hero.avif") center/cover;
+    }
+    .hero-content { padding:145px 0 105px; max-width:720px; position:relative; z-index:1; }
+    .eyebrow { color:#e4c58f; text-transform:uppercase; letter-spacing:.2em; font-size:.74rem; font-weight:800; }
+    h1 { font: 500 clamp(3.1rem, 7vw, 5.8rem)/1.02 Georgia, serif; margin:20px 0; letter-spacing:-.035em; }
+    .hero p { max-width:570px; color:rgba(255,255,255,.86); font-size:1.08rem; margin:0 0 30px; }
+    .btn-primary { background:var(--gold); color:#1e2e27; }
+    .btn-outline { color:white; border:1px solid rgba(255,255,255,.55); background:rgba(255,255,255,.08); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .intro { padding:88px 0 52px; text-align:center; }
+    .section-kicker { color:var(--green); text-transform:uppercase; letter-spacing:.17em; font-size:.72rem; font-weight:800; }
+    h2 { font:500 clamp(2.2rem, 4vw, 3.3rem)/1.12 Georgia,serif; margin:12px 0 14px; letter-spacing:-.025em; }
+    .section-lead { max-width:680px; color:var(--muted); margin:0 auto; }
+    .pricing { padding:22px 0 92px; }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+    .price-card {
+      background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+      padding:30px 27px; box-shadow:0 8px 28px rgba(23,43,39,.035); position:relative;
+      display:flex; flex-direction:column;
+    }
+    .price-card.featured { border:1.5px solid var(--gold); box-shadow:var(--shadow); transform:translateY(-10px); }
+    .popular { position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--green); color:white; border-radius:30px; padding:5px 14px; font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
+    .tier { color:var(--green); font-weight:800; text-transform:uppercase; letter-spacing:.13em; font-size:.75rem; }
+    .price { font:500 2.8rem/1.15 Georgia,serif; margin:12px 0 4px; }
+    .price small { font:500 .9rem/1.2 Inter, sans-serif; color:var(--muted); }
+    .card-sub { color:var(--muted); font-size:.9rem; margin:0 0 22px; }
+    .divider { height:1px; background:var(--line); margin:0 0 19px; }
+    .feature-list { list-style:none; padding:0; margin:0 0 25px; }
+    .feature-list li { padding:7px 0; display:flex; gap:10px; align-items:flex-start; font-size:.9rem; }
+    .check { color:var(--green); font-weight:900; line-height:1.5; }
+    .price-card .btn { margin-top:auto; width:100%; }
+    .btn-dark { background:var(--green); color:white; }
+    .btn-dark:hover { background:var(--green-dark); }
+    .included { background:var(--ink); color:white; padding:88px 0; }
+    .included .section-kicker { color:#e4c58f; }
+    .included .section-lead { color:rgba(255,255,255,.68); }
+    .amenity-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:38px; }
+    .amenity {
+      border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:16px 17px;
+      background:rgba(255,255,255,.035); font-size:.9rem; color:rgba(255,255,255,.9);
+    }
+    .amenity b { display:block; color:#e4c58f; font-size:.72rem; margin-bottom:4px; letter-spacing:.08em; text-transform:uppercase; }
+    .extras { padding:88px 0; }
+    .extras-layout { display:grid; grid-template-columns:.85fr 1.15fr; gap:55px; align-items:start; }
+    .extras-copy p { color:var(--muted); }
+    .extra-list { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:10px 26px; }
+    .extra-row { display:flex; justify-content:space-between; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
+    .extra-row:last-child { border:0; }
+    .extra-row span:first-child { font-weight:650; }
+    .extra-row strong { color:var(--green); white-space:nowrap; }
+    .policies { background:#eeeae0; padding:85px 0; }
+    .policy-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
+    .policy-card { background:rgba(255,254,250,.8); border:1px solid #e3ded1; padding:24px; border-radius:18px; }
+    .policy-card h3 { font:500 1.35rem Georgia,serif; margin:0 0 10px; }
+    .policy-card p, .policy-card li { color:var(--muted); font-size:.9rem; }
+    .policy-card ul { padding-left:19px; margin-bottom:0; }
+    .booking { padding:88px 0; }
+    .booking-panel {
+      background:var(--green); color:white; border-radius:28px; padding:clamp(28px,5vw,55px);
+      display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+    }
+    .booking-panel h2 { margin-top:8px; }
+    .booking-panel p { color:rgba(255,255,255,.75); }
+    .booking-form { display:grid; gap:12px; }
+    .booking-form label { display:block; font-size:.78rem; font-weight:700; margin-bottom:5px; color:rgba(255,255,255,.85); }
+    .booking-form input, .booking-form select, .booking-form textarea {
+      width:100%; border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:12px 13px;
+      background:rgba(255,255,255,.1); color:white; outline:none;
+    }
+    .booking-form input::placeholder, .booking-form textarea::placeholder { color:rgba(255,255,255,.55); }
+    .booking-form select option { color:var(--ink); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .booking-form .btn { background:#e4c58f; color:var(--ink); margin-top:4px; }
+    .form-note { font-size:.75rem; opacity:.7; margin:0; }
+    footer { background:#12231f; color:rgba(255,255,255,.65); padding:28px 0; font-size:.83rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .footer-brand { color:white; font:700 1.2rem Georgia,serif; }
+    .fineprint { font-size:.8rem; color:var(--muted); margin-top:18px; }
+    @media (max-width:850px) {
+      .pricing-grid { grid-template-columns:1fr; max-width:560px; margin:auto; gap:22px; }
+      .price-card.featured { transform:none; }
+      .amenity-grid { grid-template-columns:repeat(2,1fr); }
+      .extras-layout, .booking-panel { grid-template-columns:1fr; gap:25px; }
+      .policy-grid { grid-template-columns:1fr; }
+      .hero { min-height:620px; }
+    }
+    @media (max-width:560px) {
+      .container { width:min(100% - 30px, 1160px); }
+      .nav-links a:not(.nav-cta) { display:none; }
+      .nav-cta { padding:10px 15px; font-size:.8rem; }
+      .brand { font-size:1.25rem; }
+      .hero { min-height:600px; background-position:58% center; }
+      .hero-content { padding:130px 0 75px; }
+      h1 { font-size:3.35rem; }
+      .intro, .included, .extras, .policies, .booking { padding:65px 0; }
+      .amenity-grid { grid-template-columns:1fr 1fr; gap:8px; }
+      .amenity { padding:13px; font-size:.82rem; }
+      .price-card { padding:25px 22px; }
+      .form-row { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Your Stay home">SELENA<span>TEL</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#rates">Room rates</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#policies">Booking info</a>
+        <a class="nav-cta" href="#booking">Book your stay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">A stay made for relaxing and having fun</div>
+          <h1>Stay a little.<br>Enjoy a lot.</h1>
+          <p>Settle into a comfortable, fully equipped space with thoughtful essentials, entertainment, and amenities for a memorable getaway.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#rates">Explore room rates <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#amenities">Discover amenities</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="rates">
+      <div class="container">
+        <div class="section-kicker">Choose your stay</div>
+        <h2>Three ways to enjoy your getaway</h2>
+        <p class="section-lead">Every rate includes the same comfortable room essentials and is good for two persons. Choose the booking flexibility and welcome treats that suit your plans.</p>
+      </div>
+    </section>
+
+    <section class="pricing">
+      <div class="container">
+        <div class="pricing-grid">
+          <article class="price-card featured">
+			<div class="popular">Popular choice</div>
+            <div class="tier">Standard rate</div>
+            <div class="price">₱2,000 <small>/ stay</small></div>
+            <p class="card-sub">A comfortable choice for planned or off-peak stays.</p>
+            <div class="divider"></div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span> Good for 2 persons</li>
+              <li><span class="check">✓</span> Walk-in on non-holidays and non-peak season</li>
+              <li><span class="check">✓</span> Scheduled booking, including holidays and peak season</li>
+              <li><span class="check">✓</span> 1 free rebooking, up to 1 week before the booking date</li>
+              <li><span class="check">✓</span> All standard room inclusions</li>
+            </ul>
+            <a class="btn btn-dark" href="#booking" data-rate="Standard rate">Choose Standard</a>
+          </article>
+
+          <article class="price-card ">
+            <div class="tier">Special rate</div>
+            <div class="price">₱2,500 <small>/ stay</small></div>
+            <p class="card-sub">More flexibility for peak dates, plus a welcome treat.</p>
+            <div class="divider"></div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span> Good for 2 persons</li>
+              <li><span class="check">✓</span> Walk-in on holidays and peak season</li>
+              <li><span class="check">✓</span> Scheduled booking, including holidays and peak season</li>
+              <li><span class="check">✓</span> 1 free rebooking, up to 3 days before the booking date</li>
+              <li><span class="check">✓</span> Welcome snacks</li>
+              <li><span class="check">✓</span> All standard room inclusions</li>
+            </ul>
+            <a class="btn btn-dark" href="#booking" data-rate="Special rate">Choose Special</a>
+          </article>
+
+          <article class="price-card">
+            <div class="tier">Premium rate</div>
+            <div class="price">₱3,000 <small>/ stay</small></div>
+            <p class="card-sub">Maximum booking flexibility with extra snacks included.</p>
+            <div class="divider"></div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span> Good for 2 persons</li>
+              <li><span class="check">✓</span> Walk-in any time</li>
+              <li><span class="check">✓</span> Scheduled booking any time</li>
+              <li><span class="check">✓</span> 1 free rebooking, up to 1 day before the booking date</li>
+              <li><span class="check">✓</span> Welcome snacks</li>
+              <li><span class="check">✓</span> Complimentary snacks</li>
+              <li><span class="check">✓</span> All standard room inclusions</li>
+            </ul>
+            <a class="btn btn-dark" href="#booking" data-rate="Premium rate">Choose Premium</a>
+          </article>
+        </div>
+        <p class="fineprint">Rates are in Philippine pesos (PHP). Please confirm your dates and the applicable rate with the property before paying.</p>
+      </div>
+    </section>
+
+    <section class="included" id="amenities">
+      <div class="container">
+        <div class="section-kicker">Included in every rate</div>
+        <h2>Everything you need, all in one stay.</h2>
+        <p class="section-lead">From everyday essentials to entertainment and kitchen conveniences, these inclusions come with all three room rates.</p>
+        <div class="amenity-grid">
+          <div class="amenity"><b>Comfort</b>Air conditioning · Electric fan</div>
+          <div class="amenity"><b>Connectivity</b>Wi-Fi · TV</div>
+          <div class="amenity"><b>Bathroom</b>Water heater · Bidet · Shower</div>
+          <div class="amenity"><b>Fresh essentials</b>Fresh towel · Slippers · Bottled water</div>
+          <div class="amenity"><b>Amenity kit</b>Comb · Shampoo · Toothbrush · Toothpaste · Soap</div>
+          <div class="amenity"><b>Entertainment</b>Karaoke · PlayStation 4</div>
+          <div class="amenity"><b>Games</b>Board games · Card games</div>
+          <div class="amenity"><b>Kitchen appliances</b>Microwave · Electric kettle · Induction cooker</div>
+          <div class="amenity"><b>Kitchen storage</b>Refrigerator</div>
+          <div class="amenity"><b>Kitchenware</b>Utensils · Cookware</div>
+          <div class="amenity"><b>Serving essentials</b>Wine glasses · Pitcher</div>
+          <div class="amenity"><b>Housekeeping</b>Standard cleaning fee included</div>
+        </div>
+        <div style="margin-top:42px;text-align:center">
+          <div class="section-kicker">Property amenities</div>
+          <h2 style="font-size:2.25rem">Enjoy more beyond your room</h2>
+          <div class="amenity-grid">
+            <div class="amenity"><b>Outdoor</b>Playground</div>
+            <div class="amenity"><b>Wellness</b>Gym</div>
+            <div class="amenity"><b>Peace of mind</b>24/7 security</div>
+            <div class="amenity"><b>Bring them along</b>Pet friendly</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="extras" id="extras">
+      <div class="container extras-layout">
+        <div class="extras-copy">
+          <div class="section-kicker">Make it your own</div>
+          <h2>Optional add-ons & services</h2>
+          <p>Personalize your visit with extra guests, parking, pool access, or a special room setup. Add-on charges are separate from the room rate.</p>
+        </div>
+        <div class="extra-list">
+          <div class="extra-row"><span>Extra person</span><strong>₱500 / person</strong></div>
+          <div class="extra-row"><span>Swimming pool</span><strong>₱150 / person</strong></div>
+          <div class="extra-row"><span>Pet fee</span><strong>₱500 / pet</strong></div>
+          <div class="extra-row"><span>Motorcycle parking</span><strong>₱50</strong></div>
+          <div class="extra-row"><span>Car parking</span><strong>₱220</strong></div>
+          <div class="extra-row"><span>Room event setup</span><strong>Inquire for a quote</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="policies" id="policies">
+      <div class="container">
+        <div class="section-kicker">Before you book</div>
+        <h2>Simple booking guidelines</h2>
+        <p class="section-lead" style="margin-left:0">Please review the booking fee and security requirements so check-in is smooth and hassle-free.</p>
+        <div class="policy-grid">
+          <article class="policy-card">
+            <h3>Booking fee</h3>
+            <p>A <strong>₱500 booking fee</strong> is required to secure every reservation. This fee is <strong>non-refundable</strong>, but will be deducted from the total payment for your stay.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Security deposit</h3>
+            <p>A separate <strong>₱500 security deposit</strong> is collected for potential loss of items or damage to the unit. The deposit is subject to inspection and applicable deductions.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Valid physical ID</h3>
+            <p>Guests must surrender a <strong>physical ID</strong> during the stay. Please coordinate the accepted ID and its return procedure with the property before arrival.</p>
+          </article>
+        </div>
+        <p class="fineprint">Rebooking means changing the reservation date once, subject to availability and the applicable rate tier's stated deadline. Confirm any additional conditions with the property when booking.</p>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="container">
+        <div class="booking-panel">
+          <div>
+            <div class="eyebrow">Your getaway starts here</div>
+            <h2>Ready to make a reservation?</h2>
+            <p>Send an inquiry with your preferred rate and dates. The property team can confirm availability, the final amount, and payment instructions.</p>
+            <p><strong>Booking fee:</strong> ₱500 non-refundable, deducted from your total payment.</p>
+          </div>
+          <form class="booking-form" id="bookingForm">
+            <div>
+              <label for="guestName">Full name</label>
+              <input id="guestName" name="guestName" placeholder="Your name" required>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="rate">Preferred rate</label>
+                <select id="rate" name="rate" required>
+                  <option value="">Select a rate</option>
+                  <option>Standard rate – ₱2,500</option>
+                  <option>Special rate – ₱3,000</option>
+                  <option>Premium rate – ₱3,500</option>
+                </select>
+              </div>
+              <div>
+                <label for="guests">Number of guests</label>
+                <select id="guests" name="guests">
+                  <option>1</option>
+				  <option selected>2</option>
+				  <option>3</option>
+				  <option>4</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="checkin">Preferred check-in</label>
+                <input type="date" id="checkin" name="checkin" required>
+              </div>
+              <div>
+                <label for="checkout">Preferred check-out</label>
+                <input type="date" id="checkout" name="checkout">
+              </div>
+            </div>
+            <div>
+              <label for="notes">Add-ons or requests (optional)</label>
+              <textarea id="notes" name="notes" rows="2" placeholder="Pets, parking, pool access, event setup..."></textarea>
+            </div>
+            <button class="btn" type="submit">Prepare booking inquiry <span aria-hidden="true">→</span></button>
+            <p class="form-note">This form prepares an inquiry email in your email app. It does not confirm a reservation or process payment.</p>
+            <p id="formStatus" class="form-note" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">Selenatel</div>
+      <div>Comfort, convenience & good times.</div>
+      <div>© <span id="year"></span> Selenatel. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('[data-rate]').forEach(link => {
+      link.addEventListener('click', () => {
+        const chosen = link.dataset.rate;
+        const select = document.getElementById('rate');
+        const option = [...select.options].find(o => o.text.toLowerCase().startsWith(chosen.toLowerCase()));
+        if (option) select.value = option.text;
+      });
+    });
+
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    document.getElementById('checkin').min = localToday;
+    document.getElementById('checkout').min = localToday;
+    document.getElementById('checkin').addEventListener('change', e => {
+      document.getElementById('checkout').min = e.target.value || localToday;
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent('Room booking inquiry – ' + data.get('guestName'));
+      const body = encodeURIComponent(
+        'Hello, I would like to inquire about a reservation.\\n\\n' +
+        'Name: ' + data.get('guestName') + '\\n' +
+        'Preferred rate: ' + data.get('rate') + '\\n' +
+        'Guests: ' + data.get('guests') + '\\n' +
+        'Check-in: ' + data.get('checkin') + '\\n' +
+        'Check-out: ' + (data.get('checkout') || 'Not specified') + '\\n' +
+        'Requests/add-ons: ' + (data.get('notes') || 'None') + '\\n\\n' +
+        'Please confirm availability and the total amount. Thank you.'
+      );
+      const bookingEmail = 'selenatelph@gmail.com';
+      window.location.href = 'mailto:' + bookingEmail + '?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
